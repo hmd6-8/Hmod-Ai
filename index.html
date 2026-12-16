@@ -1,0 +1,88 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Hamod AI - تحضير برومبتات فيديوهات قصيرة للأطفال&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1b2a6b 0%,#0a1030 55%,#070b20 100%);color:#eaf0ff;line-height:1.9;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:0 16px 24px}
+header{text-align:center;padding:34px 16px 22px}
+h1{font-size:clamp(30px,7vw,50px);color:#fff;letter-spacing:1px}
+h1 b{color:#4fd8ff}
+.tag{display:inline-block;margin-top:10px;padding:5px 16px;border:1px solid #ffd16655;background:#ffd1661a;color:#ffd166;border-radius:999px;font-size:13px}
+.desc{max-width:660px;margin:14px auto 0;color:#c3cef3;font-size:15px}
+.card{background:#111a3fcc;border:1px solid #ffffff1a;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 14px 34px #00000059}
+h2{font-size:19px;color:#4fd8ff;margin-bottom:6px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+textarea,select{width:100%;padding:12px;border:1px solid #ffffff26;border-radius:12px;background:#0a1130;color:#eaf0ff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,select:focus{outline:2px solid #4fd8ff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.opts label{display:flex;align-items:center;gap:7px;font-weight:400;margin:0;padding:9px 15px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:12px;cursor:pointer}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#4fd8ff,#7b5cff);color:#061024;font-size:17px;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+#out{margin-top:18px;padding:16px;min-height:70px;white-space:pre-wrap;background:#080f28;border:1px dashed #4fd8ff66;border-radius:14px;font-size:14px;color:#dff6ff}
+.note{margin-top:18px;padding:14px;text-align:center;font-size:13px;color:#a8b6e0;border:1px solid #ffffff14;border-radius:14px;background:#ffffff08}
+footer{text-align:center;padding:22px;font-size:13px;color:#8b9bcd}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;Hamod &lt;b&gt;AI&lt;/b&gt;&lt;/h1&gt;
+&lt;span class="tag"&gt;نسخة تجريبية لتحضير البرومبتات&lt;/span&gt;
+&lt;p class="desc"&gt;Hamod AI يساعدك على تحضير وتجهيز برومبتات (أوامر وصفية) جاهزة لإنشاء فيديوهات قصيرة مخصصة للأطفال، من خلال فكرة القصة مع اختيار المدة والأسلوب البصري ونسبة الأبعاد ونوع التعليق الصوتي.&lt;/p&gt;
+&lt;/header&gt;
+&lt;main class="wrap"&gt;
+&lt;section class="card"&gt;
+&lt;h2&gt;أدخل فكرة القصة&lt;/h2&gt;
+&lt;label for="idea"&gt;فكرة القصة:&lt;/label&gt;
+&lt;textarea id="idea" placeholder="مثال: أرنب صغير يتعلم مشاركة اللعب مع أصدقائه في الغابة"&gt;&lt;/textarea&gt;
+&lt;div class="grid"&gt;
+&lt;div&gt;&lt;label for="dur"&gt;مدة الفيديو:&lt;/label&gt;
+&lt;select id="dur"&gt;&lt;option value="15"&gt;15 ثانية&lt;/option&gt;&lt;option value="30" selected&gt;30 ثانية&lt;/option&gt;&lt;option value="45"&gt;45 ثانية&lt;/option&gt;&lt;option value="60"&gt;60 ثانية&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for="style"&gt;الأسلوب البصري:&lt;/label&gt;
+&lt;select id="style"&gt;&lt;option value="أسلوب ثلاثي الأبعاد 3D"&gt;3D&lt;/option&gt;&lt;option value="رسوم متحركة"&gt;رسوم متحركة&lt;/option&gt;&lt;option value="أسلوب الكتب المصورة"&gt;أسلوب الكتب المصورة&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for="ratio"&gt;نسبة الأبعاد:&lt;/label&gt;
+&lt;select id="ratio"&gt;&lt;option value="9:16 عمودي"&gt;9:16 عمودي&lt;/option&gt;&lt;option value="1:1 مربع"&gt;1:1 مربع&lt;/option&gt;&lt;option value="16:9 أفقي"&gt;16:9 أفقي&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;label&gt;التعليق الصوتي:&lt;/label&gt;
+&lt;div class="opts"&gt;
+&lt;label&gt;&lt;input type="radio" name="vo" value="تعليق صوتي عربي" checked&gt;تعليق صوتي عربي&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="vo" value="بدون تعليق صوتي"&gt;بدون تعليق صوتي&lt;/label&gt;
+&lt;/div&gt;
+&lt;button id="go" type="button"&gt;توليد البرومبت&lt;/button&gt;
+&lt;div id="out" aria-live="polite"&gt;سيظهر البرومبت الجاهز هنا بعد الضغط على زر توليد البرومبت...&lt;/div&gt;
+&lt;/section&gt;
+&lt;p class="note"&gt;تنبيه: هذه نسخة تجريبية لتحضير البرومبتات فقط، وهي لا تُنشئ ولا تُعرض أي ملفات فيديو. البرومبت الناتج نص وصفي يمكنك استخدامه لاحقًا في أدوات توليد الفيديو.&lt;/p&gt;
+&lt;/main&gt;
+&lt;footer&gt;Hamod AI - تجربة لتحضير برومبتات الفيديوهات القصيرة للأطفال&lt;/footer&gt;
+&lt;script&gt;
+document.getElementById('go').addEventListener('click',function(){
+var idea=document.getElementById('idea').value.trim();
+var out=document.getElementById('out');
+if(!idea){out.textContent='من فضلك اكتب فكرة القصة أولًا.';return;}
+var dur=document.getElementById('dur').value;
+var style=document.getElementById('style').value;
+var ratio=document.getElementById('ratio').value;
+var vo=document.querySelector('input[name="vo"]:checked').value;
+var shots=Math.max(2,Math.round(parseInt(dur,10)/15));
+var p='برومبت فيديو قصير للأطفال\n\n'
++'المدة: '+dur+' ثانية\n'
++'الفكرة: '+idea+'\n'
++'الأسلوب البصري: '+style+' بألوان زاهية ومريحة للعين وإضاءة ناعمة وتفاصيل آمنة ومناسبة للأطفال\n'
++'نسبة الأبعاد: '+ratio+'\n'
++'التعليق الصوتي: '+vo+'\n'
++'تقسيم المشاهد: '+shots+' مشاهد قصيرة، تبدأ بمقدمة سريعة ثم تتطور الفكرة ببساطة وتنتهي بنهاية سعيدة ورسالة لطيفة\n'
++'الحركة والإيقاع: حركة سلسة وبسيطة وانتقالات ناعمة وإيقاع هادئ بدون أي مشاهد مخيفة أو مفاجئة\n'
++'الموسيقى: موسيقى أطفال مرحة وهادئة بدون كلمات مشتتة\n'
++'الصوت: '+vo+' بنبرة دافئة وواضحة وبطيئة نسبية تناسب الأطفال\n'
++'النتيجة المتوقعة: فيديو قصير متناسق الشخصيات عبر كل المشاهد يصلح للنشر على المنصات القصيرة';
+out.textContent=p;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
